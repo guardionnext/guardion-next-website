@@ -1,22 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal"],
-  variable: "--font-newsreader",
+// Self-hosted (latin variable woff2) so the build never fetches from Google at
+// build time — that fetch was flaking on Vercel. Same CSS variables as before.
+const newsreader = localFont({
+  src: "./fonts/newsreader.woff2",
+  weight: "300 500",
   display: "swap",
+  variable: "--font-newsreader",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
+const inter = localFont({
+  src: "./fonts/inter.woff2",
+  weight: "400 600",
   display: "swap",
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {
